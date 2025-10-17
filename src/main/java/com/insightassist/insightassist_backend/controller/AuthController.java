@@ -33,12 +33,11 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody SignupRequest signupRequest) {
         try {
+
             User user = authService.signup(
                     signupRequest.getPassword(),
                     signupRequest.getName(),
-                    signupRequest.getEmail(),
-                    signupRequest.getDepartment(),
-                    signupRequest.getRole()
+                    signupRequest.getEmail()
             );
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
@@ -47,7 +46,6 @@ public class AuthController {
             return ResponseEntity.badRequest().body(errorResponse);
         }
     }
-
 
     @Data
     public static class LoginRequest {
@@ -60,7 +58,6 @@ public class AuthController {
         private String password;
         private String name;
         private String email;
-        private String department;
-        private String role;
+
     }
 }

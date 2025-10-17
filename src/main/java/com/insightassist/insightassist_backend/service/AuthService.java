@@ -1,12 +1,9 @@
 package com.insightassist.insightassist_backend.service;
 
-
 import com.insightassist.insightassist_backend.model.User;
 import com.insightassist.insightassist_backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-
 
 @Service
 public class AuthService {
@@ -25,7 +22,7 @@ public class AuthService {
         return user;
     }
 
-    public User signup(String password, String name, String email, String department, String role) {
+    public User signup(String password, String name, String email) {
         // Check if email already exists
         if (userRepository.existsByEmail(email)) {
             throw new RuntimeException("Email already in use");
@@ -34,8 +31,8 @@ public class AuthService {
         // Generate a unique username
         String username = generateUsername(name);
 
-        // Create new user
-        User user = new User(username, password, name, email, department, role);
+        // Create new user (removed department and role)
+        User user = new User(username, password, name, email);
 
         return userRepository.save(user);
     }
