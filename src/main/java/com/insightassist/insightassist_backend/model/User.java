@@ -1,7 +1,13 @@
 package com.insightassist.insightassist_backend.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,7 +15,7 @@ import lombok.Setter;
 
 
 @Entity
-@Table(name = "users")
+@Table(name = "IA_User")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -31,20 +37,16 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    private String department;
-    private String role;
-
+    
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     // Custom constructor without id and createdAt
-    public User(String username, String password, String name, String email, String department, String role) {
+    public User(String username, String password, String name, String email) {
         this.username = username;
         this.password = password;
         this.name = name;
         this.email = email;
-        this.department = department;
-        this.role = role;
         this.createdAt = LocalDateTime.now();
     }
 }

@@ -1,14 +1,20 @@
 package com.insightassist.insightassist_backend.controller;
 
-import com.insightassist.insightassist_backend.model.User;
-import com.insightassist.insightassist_backend.service.AuthService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import lombok.Data;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.insightassist.insightassist_backend.model.User;
+import com.insightassist.insightassist_backend.service.AuthService;
+
+import lombok.Data;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -36,9 +42,8 @@ public class AuthController {
             User user = authService.signup(
                     signupRequest.getPassword(),
                     signupRequest.getName(),
-                    signupRequest.getEmail(),
-                    signupRequest.getDepartment(),
-                    signupRequest.getRole()
+                    signupRequest.getEmail()
+                    
             );
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
@@ -60,7 +65,6 @@ public class AuthController {
         private String password;
         private String name;
         private String email;
-        private String department;
-        private String role;
+     
     }
 }
