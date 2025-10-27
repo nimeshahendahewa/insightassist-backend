@@ -15,7 +15,7 @@ import lombok.Setter;
 
 
 @Entity
-@Table(name = "IA_User")
+@Table(name = "Users")
 @Getter
 @Setter
 @NoArgsConstructor
