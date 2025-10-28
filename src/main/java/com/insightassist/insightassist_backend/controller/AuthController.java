@@ -33,7 +33,6 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody SignupRequest signupRequest) {
         try {
-
             User user = authService.signup(
                     signupRequest.getPassword(),
                     signupRequest.getName(),
@@ -58,6 +57,5 @@ public class AuthController {
         private String password;
         private String name;
         private String email;
-
     }
 }

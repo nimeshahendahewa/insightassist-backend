@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "IA_USERS")
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,20 +18,25 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "USERNAME", unique = true, nullable = false, length = 50)
+    @Column(unique = true, nullable = false)
     private String username;
 
-    @Column(name = "PASSWORD", nullable = false, length = 100)
+    @Column(nullable = false)
     private String password;
 
-    @Column(name = "NAME", nullable = false, length = 100)
+    @Column(nullable = false)
     private String name;
 
-    @Column(name = "EMAIL", unique = true, nullable = false, length = 100)
+    @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "CREATED_AT")
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    // New fields
+    private String phone;
+    private String location;
+    private String role;
 
     // Custom constructor without id and createdAt
     public User(String username, String password, String name, String email) {

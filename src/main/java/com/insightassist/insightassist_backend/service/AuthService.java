@@ -31,7 +31,7 @@ public class AuthService {
         // Generate a unique username
         String username = generateUsername(name);
 
-        // Create new user (removed department and role)
+        // Create new user
         User user = new User(username, password, name, email);
 
         return userRepository.save(user);
