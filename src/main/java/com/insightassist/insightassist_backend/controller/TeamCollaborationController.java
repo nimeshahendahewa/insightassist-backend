@@ -52,6 +52,7 @@ public class TeamCollaborationController {
         return ResponseEntity.ok(projects);
     }
 
+
     // Team Activities
     @GetMapping("/activities")
     public ResponseEntity<List<TeamActivity>> getTeamActivities(@RequestParam(required = false) String team) {

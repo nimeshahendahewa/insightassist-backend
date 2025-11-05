@@ -13,4 +13,6 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     List<Project> findByStatus(Project.ProjectStatus status);
     long countByTeam(Team team);
     long countByTeamAndStatus(Team team, Project.ProjectStatus status);
+
+
 }

@@ -13,3 +13,4 @@ public interface TeamActivityRepository extends JpaRepository<TeamActivity, Long
     List<TeamActivity> findByTeamNameOrderByTimestampDesc(String teamName);
     long countByTeam(Team team);
 }
+
