@@ -59,8 +59,11 @@ public class ReportController {
     }
 
     @DeleteMapping("/{reportId}")
-    public ResponseEntity<Map<String, String>> deleteReport(@PathVariable Long reportId) {
-        reportService.deleteReport(reportId);
+    public ResponseEntity<Map<String, String>> deleteReport(
+            @PathVariable Long reportId,
+            @RequestHeader("User-Email") String userEmail) {
+        
+        reportService.deleteReport(reportId, userEmail);
         return ResponseEntity.ok(Map.of("message", "Report deleted successfully"));
     }
 }

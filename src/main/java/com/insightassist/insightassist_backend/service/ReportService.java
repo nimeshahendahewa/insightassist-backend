@@ -1,10 +1,5 @@
 package com.insightassist.insightassist_backend.service;
 
-import com.insightassist.insightassist_backend.model.Report;
-import com.insightassist.insightassist_backend.repository.ReportRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,6 +7,15 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.insightassist.insightassist_backend.model.Report;
+import com.insightassist.insightassist_backend.repository.ReportRepository;
 
 @Service
 public class ReportService {
@@ -73,9 +77,17 @@ public class ReportService {
         }
     }
 
-    public void deleteReport(Long reportId) {
+    public void deleteReport(Long reportId, String userEmail) {
         Report report = reportRepository.findById(reportId)
                 .orElseThrow(() -> new RuntimeException("Report not found"));
+
+        // Check if the current user is the one who uploaded the report
+        if (!report.getCreatedBy().equals(userEmail)) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN, 
+                "You are not authorized to delete this report. Only the uploader can delete it."
+            );
+        }
 
         try {
             Files.deleteIfExists(Paths.get(report.getFilePath()));
