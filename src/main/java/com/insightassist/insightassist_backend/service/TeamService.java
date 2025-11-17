@@ -1,11 +1,13 @@
 package com.insightassist.insightassist_backend.service;
 
-import com.insightassist.insightassist_backend.model.Team;
-import com.insightassist.insightassist_backend.repository.TeamRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.insightassist.insightassist_backend.model.Team;
+import com.insightassist.insightassist_backend.repository.TeamRepository;
 
 @Service
 public class TeamService {
@@ -33,3 +35,4 @@ public class TeamService {
         return teamRepository.existsByName(name);
     }
 }
+

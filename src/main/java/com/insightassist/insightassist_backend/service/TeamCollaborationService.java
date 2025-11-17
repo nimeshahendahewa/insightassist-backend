@@ -1,13 +1,27 @@
 package com.insightassist.insightassist_backend.service;
 
-import com.insightassist.insightassist_backend.model.*;
-import com.insightassist.insightassist_backend.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.insightassist.insightassist_backend.model.CollaborationSchedule;
+import com.insightassist.insightassist_backend.model.Deadline;
+import com.insightassist.insightassist_backend.model.Meeting;
+import com.insightassist.insightassist_backend.model.Project;
+import com.insightassist.insightassist_backend.model.Team;
+import com.insightassist.insightassist_backend.model.TeamActivity;
+import com.insightassist.insightassist_backend.model.TeamMember;
+import com.insightassist.insightassist_backend.repository.CollaborationScheduleRepository;
+import com.insightassist.insightassist_backend.repository.DeadlineRepository;
+import com.insightassist.insightassist_backend.repository.MeetingRepository;
+import com.insightassist.insightassist_backend.repository.ProjectRepository;
+import com.insightassist.insightassist_backend.repository.TeamActivityRepository;
+import com.insightassist.insightassist_backend.repository.TeamMemberRepository;
+import com.insightassist.insightassist_backend.repository.TeamRepository;
 
 @Service
 public class TeamCollaborationService {
@@ -33,13 +47,29 @@ public class TeamCollaborationService {
     @Autowired
     private DeadlineRepository deadlineRepository;
 
-    // Team Members
+    // Team Members - Ensure we load user data with profile images
     public List<TeamMember> getTeamMembersByTeam(String teamName) {
-        return teamMemberRepository.findByTeamName(teamName);
+        List<TeamMember> members = teamMemberRepository.findByTeamName(teamName);
+        // Ensure we load the user data properly
+        members.forEach(member -> {
+            // This ensures the user data is loaded (profile image included)
+            if (member.getUser() != null) {
+                member.getUser().getName(); // Trigger lazy loading if needed
+            }
+        });
+        return members;
     }
 
     public List<TeamMember> getAllTeamMembers() {
-        return teamMemberRepository.findAll();
+        List<TeamMember> members = teamMemberRepository.findAll();
+        // Ensure we load the user data properly
+        members.forEach(member -> {
+            // This ensures the user data is loaded (profile image included)
+            if (member.getUser() != null) {
+                member.getUser().getName(); // Trigger lazy loading if needed
+            }
+        });
+        return members;
     }
 
     // Projects

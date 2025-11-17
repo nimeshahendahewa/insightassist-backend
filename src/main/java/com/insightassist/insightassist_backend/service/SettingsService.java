@@ -38,9 +38,8 @@ public class SettingsService {
         user.setPhone(request.getPhone());
         user.setLocation(request.getLocation());
         
-        if (request.getProfileImage() != null && !request.getProfileImage().isEmpty()) {
-            user.setProfileImage(request.getProfileImage());
-        }
+        // Always update profile image, even if empty (to handle removal)
+        user.setProfileImage(request.getProfileImage());
 
         return userRepository.save(user);
     }
