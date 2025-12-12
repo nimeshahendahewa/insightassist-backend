@@ -1,9 +1,10 @@
 package com.insightassist.insightassist_backend.service;
 
-import com.insightassist.insightassist_backend.model.User;
-import com.insightassist.insightassist_backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.insightassist.insightassist_backend.model.User;
+import com.insightassist.insightassist_backend.repository.UserRepository;
 
 @Service
 public class AuthService {
@@ -49,4 +50,5 @@ public class AuthService {
 
         return username;
     }
+    
 }
